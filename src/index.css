@@ -1,0 +1,45 @@
+@font-face {
+  font-family: 'ORCA Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/orca-sans-regular.woff') format('woff');
+}
+@font-face {
+  font-family: 'ORCA Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/orca-sans-bold.woff') format('woff');
+}
+@font-face {
+  font-family: 'ORCA Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/orca-display-regular.woff') format('woff');
+}
+@font-face {
+  font-family: 'ORCA Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/orca-display-italic.woff') format('woff');
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --serif: 'ORCA Display', Georgia, serif;
+  --sans: 'ORCA Sans', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--sans);
+  background-color: #f3f1eb;
+  color: #191d1c;
+}
+
