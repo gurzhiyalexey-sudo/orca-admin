@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AdminRecipe, Ingredient, Step } from '../types';
 import { api } from '../api';
+import { assetUrl } from '../config';
 
 interface RecipeFormModalProps {
   recipe?: AdminRecipe | null;
@@ -44,7 +45,7 @@ export const RecipeFormModal: React.FC<RecipeFormModalProps> = ({
 
   // Image handling
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(recipe?.image_url || null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(recipe?.image_url ? assetUrl(recipe.image_url) : null);
 
   // Status & Validation
   const [submitting, setSubmitting] = useState(false);

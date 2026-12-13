@@ -5,6 +5,7 @@ import { LoginView } from './components/LoginView';
 import { RecipeListView } from './components/RecipeListView';
 import { RecipeFormModal } from './components/RecipeFormModal';
 import { DeleteConfirmModal } from './components/DeleteConfirmModal';
+import { PUBLIC_SITE_URL } from './config';
 
 export const App: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(Boolean(getAuthToken()));
@@ -103,7 +104,7 @@ export const App: React.FC = () => {
 
           <div className="flex items-center gap-4">
             <a
-              href="http://localhost:5173"
+              href={PUBLIC_SITE_URL}
               target="_blank"
               rel="noreferrer"
               className="text-xs text-gray-300 hover:text-white transition-colors flex items-center gap-1 font-bold"

@@ -1,5 +1,6 @@
 import React from 'react';
 import { AdminRecipe } from '../types';
+import { assetUrl } from '../config';
 
 interface RecipeListViewProps {
   recipes: AdminRecipe[];
@@ -84,7 +85,7 @@ export const RecipeListView: React.FC<RecipeListViewProps> = ({
                   <td className="py-3 px-4">
                     <div className="w-12 h-12 rounded-lg overflow-hidden bg-paper border border-line flex-shrink-0">
                       <img
-                        src={r.image_url}
+                        src={assetUrl(r.image_url)}
                         alt=""
                         className="w-full h-full object-cover"
                       />

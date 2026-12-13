@@ -1,4 +1,5 @@
 import { AdminRecipe } from './types';
+import { apiUrl } from './config';
 
 let inMemoryToken: string | null = null;
 let onUnauthorizedCallback: (() => void) | null = null;
@@ -27,7 +28,7 @@ async function request<T>(
   }
 
   try {
-    const res = await fetch(url, {
+    const res = await fetch(apiUrl(url), {
       ...options,
       headers,
       credentials: 'omit',
