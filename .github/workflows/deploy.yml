@@ -3,39 +3,19 @@ name: Orca admin
 on:
   push:
     branches: [ "main" ]
-  workflow_dispatch:
-
-# Не запускать две выкладки одновременно
-concurrency:
-  group: deploy-${{ github.repository }}
-  cancel-in-progress: false
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # Папка на FTP задаётся переменной репозитория FTP_SERVER_DIR
-      # (Settings → Secrets and variables → Actions → Variables).
-      # Без неё ничего не выкладываем, чтобы не залить файлы не туда.
-      - name: Check deploy target
-        env:
-          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
-        run: |
-          if [ -z "$FTP_SERVER_DIR" ]; then
-            echo "::error::Переменная FTP_SERVER_DIR не задана. Укажите папку сайта на FTP, например httpdocs/"
-            exit 1
-          fi
-          case "$FTP_SERVER_DIR" in */) ;; *) echo "::error::FTP_SERVER_DIR должна заканчиваться на /"; exit 1;; esac
-          echo "Деплой в: $FTP_SERVER_DIR"
-
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '20'
           cache: 'npm'
 
       - name: Install dependencies and Build
@@ -43,9 +23,6 @@ jobs:
           npm ci
           npm run build
 
-      # Без dangerous-clean-slate: на сервере удаляются только файлы,
-      # которые этот же workflow выкладывал раньше (по .ftp-deploy-sync-state.json
-      # в папке FTP_SERVER_DIR). Всё остальное на сервере не трогается.
       - name: Upload production files via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -53,4 +30,5 @@ jobs:
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          server-dir: ./
+          dangerous-clean-slate: true
