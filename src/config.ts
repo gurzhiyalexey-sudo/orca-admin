@@ -35,5 +35,5 @@ export function assetUrl(url: string | null | undefined): string {
 
 /** Публичный сайт для ссылки «Перейти на сайт». */
 export const PUBLIC_SITE_URL: string = isLocalhost
-  ? 'http://localhost:5173/recipes/'
-  : 'https://orca-shop.kz/recipes/';
+  ? 'http://localhost:5173/recipe/'
+  : 'https://orca-shop.kz/recipe/';
